@@ -1,0 +1,62 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "when": [
+          "ground",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "fatearena:item/saber_tp/s2__objcubed_ground",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 0
+            }
+          ]
+        }
+      },
+      {
+        "when": [
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "fatearena:item/saber_tp/s2__objcubed_head",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 0
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "fatearena:item/saber_tp/s2",
+      "tints": [
+        {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": 0
+        }
+      ]
+    }
+  }
+}

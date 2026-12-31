@@ -1,0 +1,8 @@
+{
+  "saber.ult_charging": {
+    "sounds": ["fatearena:saber/ex"]
+  },
+  "saber.ult_release": {
+    "sounds":["fatearena:saber/calibur"]
+  }
+}
