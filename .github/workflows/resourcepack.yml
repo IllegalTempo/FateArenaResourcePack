@@ -1,0 +1,39 @@
+
+name: Build Resource Pack
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build resource pack
+        run: |
+          mkdir -p output
+          zip -r output/resourcepack.zip assets pack.mcmeta
+          if [ -f pack.png ]; then
+            zip output/resourcepack.zip pack.png
+          fi
+
+      - name: Generate SHA1
+        run: |
+          cd output
+          sha1sum resourcepack.zip | cut -d ' ' -f 1 > sha1.txt
+
+      - name: Publish resource pack
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          publish_branch: build
+          force_orphan: true
